@@ -161,21 +161,6 @@
   ],
   "projects": [
     {
-      "title": "Saarthi - Travel Unfolded",
-      "description": "An open travel guide to India and the source-tracked dataset behind it: 2,484 destinations and 411,630 mapped places merged from Wikidata, OpenStreetMap, Overture Maps and Wikivoyage. Every detail links to its source, and locals can confirm or correct it.",
-      "tech": [
-        "Next.js",
-        "Spring Boot",
-        "PostgreSQL",
-        "PostGIS",
-        "Open Data"
-      ],
-      "icon": "Map",
-      "featured": true,
-      "website": "https://saarthi-travel-unfolded.onrender.com/",
-      "github": "https://github.com/PrajwalAmte/Saarthi-Travel-Unfolded"
-    },
-    {
       "title": "Finora - Personal Finance Tracker",
       "description": "Local-first finance app for Android and iOS with no account, server or database. Tracks investments with exact XIRR, SIPs, loans and capital-gains tax, imports CAMS and CDSL statements on the device, and keeps everything in an encrypted vault. 79 unit tests.",
       "tech": [
