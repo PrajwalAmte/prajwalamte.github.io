@@ -12,6 +12,15 @@ const projects = allProjects.filter((project) => !AGENT_HIDDEN.some((name) => pr
 // What the agent leads with when asked what he has built.
 const HIGHLIGHTS = ['Calibrate', 'Finora', 'Minerva', 'AI Engineering Patterns', 'LearnTrade'];
 
+// One-line summaries the agent uses when it lists the highlights.
+const TAGLINES: Record<string, string> = {
+  Calibrate: 'a Rust tool that finds wasted GPU compute in training jobs',
+  Finora: 'an encrypted, local-first finance app for Android and iOS',
+  Minerva: 'a C++20 chess engine with NNUE evaluation',
+  'AI Engineering Patterns': '37 patterns for production LLM systems',
+  LearnTrade: 'local-first stock research with backtested signals',
+};
+
 const getHighlights = () =>
   HIGHLIGHTS.map((name) => projects.find((p) => p.title.startsWith(name))).filter(
     (p): p is Project => Boolean(p),
@@ -186,10 +195,10 @@ const intents: { id: string; match: RegExp; run: () => Omit<AgentRun, 'trace'> &
       const [picks, cost] = timed(getHighlights);
       return {
         trace: [
-          { kind: 'tool', text: `get_projects([${HIGHLIGHTS.map((h) => `"${h}"`).join(', ')}])` },
+          { kind: 'tool', text: 'get_projects(highlights)' },
           { kind: 'result', text: `${picks.length} of ${projects.length} in ${cost}` },
         ],
-        answer: picks.map((p) => `${shortName(p.title)}: ${firstSentence(p.description)}`).join(' '),
+        answer: picks.map((p) => `${shortName(p.title)}, ${TAGLINES[shortName(p.title)]}.`).join(' '),
         links: projectLinks(picks),
       };
     },
