@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import {
-  Github, Linkedin, Mail, Terminal, Code, Layers, Download, Sun, Moon, BookText,
+  Github, Linkedin, Mail, Code, Layers, Download, Sun, Moon, BookText,
   Award, Briefcase, Rocket, Coffee, FileText, Shield, Wallet, TrendingUp, Map,
   Gauge, Cpu, Activity, Brain, Database, Search, Dumbbell, LineChart, Building,
   Users, Menu, X, ExternalLink,
@@ -12,7 +12,11 @@ import portfolioData from './data/portfolio.json';
 import type {
   ExperienceEntry, Project, SkillCategory, VolunteerEntry,
 } from './types/portfolio';
+import AgentConsole from './components/AgentConsole';
 import BlogSection from './components/BlogSection';
+import {
+  DecodeText, HeroBackdrop, ScrollProgress, SpotlightCard, TypedLine,
+} from './components/effects';
 import { useThemeMode } from './hooks/useThemeMode';
 
 const skills = portfolioData.skills as SkillCategory[];
@@ -53,7 +57,9 @@ const reveal = {
 const SectionHeading = ({ icon: Icon, children }: { icon: LucideIcon; children: string }) => (
   <motion.div {...reveal} className="flex items-center gap-3 mb-12">
     <Icon className={`w-8 h-8 ${accent}`} aria-hidden="true" />
-    <h2 className="text-3xl font-bold">{children}</h2>
+    <h2 className="text-3xl font-bold">
+      <DecodeText text={children} />
+    </h2>
   </motion.div>
 );
 
@@ -66,10 +72,8 @@ const Chip = ({ children }: { children: string }) => (
 const ProjectCard = ({ project }: { project: Project }) => {
   const Icon = iconMap[project.icon] ?? Code;
   return (
-    <motion.article
-      {...reveal}
-      className="flex flex-col rounded-xl p-6 bg-surface border border-rule hover:border-accent transition-colors"
-    >
+    <motion.article {...reveal} className="h-full">
+      <SpotlightCard className="flex flex-col h-full rounded-xl p-6 bg-surface border border-rule hover:border-accent transition-colors">
       <div className="flex items-center gap-3 mb-4">
         <Icon className={`w-6 h-6 flex-shrink-0 ${accent}`} aria-hidden="true" />
         <h3 className="text-xl font-semibold">{project.title}</h3>
@@ -108,6 +112,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </a>
         )}
       </div>
+      </SpotlightCard>
     </motion.article>
   );
 };
@@ -187,6 +192,7 @@ function App() {
               </button>
             </div>
           </div>
+          <ScrollProgress />
           {menuOpen && (
             <div id="mobile-menu" className={`md:hidden border-t ${divider}`}>
               <div className="container mx-auto px-4 py-2 flex flex-col">
@@ -206,19 +212,33 @@ function App() {
         </nav>
 
         <main id="main">
-          <header id="top" className="container mx-auto px-4 pt-32 pb-20">
+          <header id="top" className="relative isolate">
+            <HeroBackdrop />
+            <div className="container mx-auto px-4 pt-28 pb-20">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col lg:flex-row items-center gap-12"
+              className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-center gap-12"
             >
-              <div className="flex flex-col gap-6 lg:w-2/3">
-                <Terminal className={`w-12 h-12 ${accent}`} aria-hidden="true" />
-                <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-                  {personal.name}
-                  <span className={accent}>.</span>
-                </h1>
-                <p className={`text-xl sm:text-2xl ${muted}`}>{personal.title}</p>
+              <div className="flex flex-col gap-6 min-w-0">
+                <div className="flex items-center gap-5 sm:gap-6">
+                  <img
+                    src={personal.profileImage}
+                    alt={`Portrait of ${personal.name}`}
+                    width={640}
+                    height={629}
+                    className="w-24 h-24 sm:w-40 sm:h-40 flex-shrink-0 rounded-2xl object-cover ring-1 ring-rule-strong"
+                  />
+                  <div className="flex flex-col gap-3 sm:gap-4 min-w-0">
+                    <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
+                      <DecodeText text={personal.name} duration={900} />
+                      <span className={accent}>.</span>
+                    </h1>
+                    <p className={`text-lg sm:text-2xl ${muted}`}>
+                      <TypedLine text={personal.title} />
+                    </p>
+                  </div>
+                </div>
                 <p className={`text-lg max-w-[65ch] ${body}`}>{personal.bio}</p>
                 <div className="flex gap-4 mt-2">
                   <a
@@ -244,23 +264,9 @@ function App() {
                   </a>
                 </div>
               </div>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="lg:w-1/3"
-              >
-                <div className="relative w-64 h-64 mx-auto">
-                  <div className="absolute inset-0 bg-wash-strong rounded-3xl rotate-6" />
-                  <img
-                    src={personal.profileImage}
-                    alt={`Portrait of ${personal.name}`}
-                    width={640}
-                    height={629}
-                    className="relative w-full h-full object-cover rounded-3xl shadow-xl"
-                  />
-                </div>
-              </motion.div>
+              <AgentConsole />
             </motion.div>
+            </div>
           </header>
 
           <section id="skills" className={section}>
@@ -388,7 +394,9 @@ function App() {
               <div className="flex justify-center mb-6">
                 <Coffee className={`w-12 h-12 ${accent}`} aria-hidden="true" />
               </div>
-              <h2 className="text-3xl font-bold mb-6">Let’s Connect</h2>
+              <h2 className="text-3xl font-bold mb-6">
+                <DecodeText text="Let’s Connect" />
+              </h2>
               <p className={`mb-8 max-w-[65ch] mx-auto ${muted}`}>
                 I’m always interested in hearing about new projects and opportunities.
               </p>

@@ -161,6 +161,21 @@
   ],
   "projects": [
     {
+      "title": "Calibrate - GPU Training Efficiency Analyzer",
+      "description": "Rust CLI that attaches to a running training job and reports Model FLOP Utilization, where compute is being lost, p50/p99 inference latency across runtimes, and fine-tuning cost against live GPU pricing.",
+      "tech": [
+        "Rust",
+        "CUDA",
+        "NVML",
+        "ONNX",
+        "TensorRT",
+        "llama.cpp"
+      ],
+      "icon": "Gauge",
+      "featured": true,
+      "github": "https://github.com/PrajwalAmte/Calibrate"
+    },
+    {
       "title": "Finora - Personal Finance Tracker",
       "description": "Local-first finance app for Android and iOS with no account, server or database. Tracks investments with exact XIRR, SIPs, loans and capital-gains tax, imports CAMS and CDSL statements on the device, and keeps everything in an encrypted vault. 79 unit tests.",
       "tech": [
@@ -174,6 +189,21 @@
       "featured": true,
       "website": "https://finora-finance-tracker-sable.vercel.app/",
       "github": "https://github.com/PrajwalAmte/Finora-Finance-Tracker"
+    },
+    {
+      "title": "Minerva - Modern Chess Engine",
+      "description": "UCI-compliant chess engine in C++20 with bitboards, alpha-beta search, transposition tables and hybrid classical/NNUE evaluation, plus a PyTorch pipeline for training, quantizing and cross-verifying NNUE models.",
+      "tech": [
+        "C++20",
+        "Python",
+        "PyTorch",
+        "CMake",
+        "NNUE",
+        "Catch2"
+      ],
+      "icon": "Cpu",
+      "featured": true,
+      "github": "https://github.com/PrajwalAmte/Minerva-A-Modern-Chess-Engine"
     },
     {
       "title": "AI Engineering Patterns",
@@ -191,6 +221,21 @@
       "github": "https://github.com/PrajwalAmte/AI-Engineering-Patterns"
     },
     {
+      "title": "LearnTrade - Local-First Stock Research",
+      "description": "Ranks a stock watchlist by how strongly each name is expected to beat or trail the market, with a confidence estimate and a plain-English reason for every call. Learns from the whole Nifty 500 or S&P 500, prints each rule's backtested record beside its call, and analyses broker holdings files. Runs on your own machine and never trades. Information, not financial advice.",
+      "tech": [
+        "Python",
+        "LightGBM",
+        "Polars",
+        "DuckDB",
+        "FastAPI",
+        "MCP"
+      ],
+      "icon": "LineChart",
+      "featured": true,
+      "github": "https://github.com/PrajwalAmte/LearnTrade"
+    },
+    {
       "title": "Evidelta - Provider Change Intelligence",
       "description": "Answers 'is it us or the provider?' for teams on AI APIs. Collects public signals, grades changes with a deterministic rubric, and rejects any synthesized claim that is uncited or stronger than its evidence allows.",
       "tech": [
@@ -201,38 +246,8 @@
         "Pytest"
       ],
       "icon": "Search",
-      "featured": true,
+      "featured": false,
       "github": "https://github.com/PrajwalAmte/Evidelta"
-    },
-    {
-      "title": "Minerva - Modern Chess Engine",
-      "description": "UCI-compliant chess engine in C++20 with bitboards, alpha-beta search, transposition tables and hybrid classical/NNUE evaluation, plus a PyTorch pipeline for training, quantizing and cross-verifying NNUE models.",
-      "tech": [
-        "C++20",
-        "Python",
-        "PyTorch",
-        "CMake",
-        "NNUE",
-        "Catch2"
-      ],
-      "icon": "Cpu",
-      "featured": false,
-      "github": "https://github.com/PrajwalAmte/Minerva-A-Modern-Chess-Engine"
-    },
-    {
-      "title": "Calibrate - GPU Training Efficiency Analyzer",
-      "description": "Rust CLI that attaches to a running training job and reports Model FLOP Utilization, where compute is being lost, p50/p99 inference latency across runtimes, and fine-tuning cost against live GPU pricing.",
-      "tech": [
-        "Rust",
-        "CUDA",
-        "NVML",
-        "ONNX",
-        "TensorRT",
-        "llama.cpp"
-      ],
-      "icon": "Gauge",
-      "featured": false,
-      "github": "https://github.com/PrajwalAmte/Calibrate"
     },
     {
       "title": "Aegis InfraGuard - Cloud Infrastructure CLI",
